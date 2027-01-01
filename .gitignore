@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+.venv/
+daily.log
+
+# your channels stay on this computer. Delete the next line in your own private copy to save them
+channels/*
+!channels/.gitkeep
+
+# these stay private even then: comments, Studio exports, recordings and big files
+**/viewers/raw.json
+**/inbox/*
+*.mp4
+*.mov
+channels/**/*.wav
+channels/**/pictures/*.jpg

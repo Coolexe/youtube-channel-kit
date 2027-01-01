@@ -1,0 +1,65 @@
+{
+  "how_it_works": "Every rule starts on trial. Each video that tests it adds one result. Three more wins than losses makes it kept. Three more losses than wins makes it dropped. Only your own published videos can decide.",
+  "rules": [
+    {
+      "id": "question-title",
+      "for": "both",
+      "rule": "The title asks why, how or where about something people already know.",
+      "why": "On one small channel we studied, the only plain question title had four to nine times the views of the others. The subject may be the real reason."
+    },
+    {
+      "id": "stake-then-question",
+      "for": "both",
+      "rule": "Open on something that matters to the viewer, then ask one question.",
+      "why": "Kallaway's first two story steps."
+    },
+    {
+      "id": "wrong-guess",
+      "for": "both",
+      "rule": "Give a fair clue, let viewers guess wrong, then show the answer.",
+      "why": "Kallaway's third step. A surprise only works when people already had a guess."
+    },
+    {
+      "id": "build-one-thing",
+      "for": "shorts",
+      "rule": "Build one thing from nothing, one problem at a time.",
+      "why": "A Short with 10 million views in 8 days was built this way. It is one video, so it proves little."
+    },
+    {
+      "id": "name-it-last",
+      "for": "both",
+      "rule": "Show a thing working before you give it its name.",
+      "why": "The same Short names each part only after you've seen what it does."
+    },
+    {
+      "id": "end-on-question",
+      "for": "shorts",
+      "rule": "End on a question the next episode answers.",
+      "why": "Kallaway's fourth step. It gives people a reason to follow."
+    },
+    {
+      "id": "same-first-and-last",
+      "for": "shorts",
+      "rule": "The first picture comes back at the end and now makes sense.",
+      "why": "Our own idea. It may make people watch again."
+    },
+    {
+      "id": "person-first",
+      "for": "long",
+      "rule": "Show somebody with a problem in the first 30 seconds.",
+      "why": "Every video we studied from one large 3D history channel does this."
+    },
+    {
+      "id": "middle-reveal",
+      "for": "long",
+      "rule": "Put the biggest reveal between 40% and 60%.",
+      "why": "Most videos lose people in the middle, so give them a reason to stay there."
+    },
+    {
+      "id": "keep-the-map",
+      "for": "long",
+      "rule": "Bring the map or plan back at least every two and a half minutes.",
+      "why": "Our own idea. People leave when they're lost."
+    }
+  ]
+}

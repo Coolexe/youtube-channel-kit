@@ -1,0 +1,65 @@
+{
+  "title": "",
+  "cover_words": "",
+  "owner_read": false,
+  "voice": "",
+  "look": "",
+  "pair": "",
+  "tests": [],
+  "lines": [
+    {
+      "id": "hook",
+      "say": "",
+      "show": ""
+    },
+    {
+      "id": "ask",
+      "say": "",
+      "show": ""
+    },
+    {
+      "id": "trouble",
+      "say": "",
+      "show": "",
+      "problem": true
+    },
+    {
+      "id": "fix",
+      "say": "",
+      "show": "",
+      "fixes": "trouble"
+    }
+  ],
+  "questions": [
+    {
+      "asked": "ask",
+      "answered": "",
+      "question": ""
+    }
+  ],
+  "turn": {
+    "clue": "",
+    "guess": "",
+    "answer": ""
+  },
+  "repeat_line": "",
+  "claims": [
+    {
+      "say": "",
+      "source": ""
+    }
+  ],
+  "left_out": [],
+  "viewers": {},
+  "publish": {
+    "description": "",
+    "tags": [],
+    "comment": "",
+    "cover_at": 1,
+    "small_print": ""
+  },
+  "next": {
+    "line": "",
+    "episode": ""
+  }
+}

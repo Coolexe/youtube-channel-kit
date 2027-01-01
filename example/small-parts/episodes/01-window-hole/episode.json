@@ -1,0 +1,124 @@
+{
+  "title": "Why Is There a Hole in Your Plane Window?",
+  "cover_words": "Not a crack",
+  "owner_read": false,
+  "voice": "",
+  "look": "",
+  "pair": "",
+  "tests": [
+    "wrong-guess"
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "say": "There's a hole in your plane window.",
+      "show": "Very close on a tiny yellow hole. The camera pulls back to a cabin window at night."
+    },
+    {
+      "id": "ask",
+      "say": "So why doesn't the air rush out?",
+      "show": "A paper cup on the tray table. It doesn't move."
+    },
+    {
+      "id": "layers",
+      "say": "The window has three layers.",
+      "show": "The window slides apart into three sheets, like slices of bread."
+    },
+    {
+      "id": "where",
+      "say": "Only the middle one has the hole.",
+      "show": "The middle sheet lights up. The hole glows yellow."
+    },
+    {
+      "id": "push",
+      "say": "High up, the air inside pushes out on the window. Hard.",
+      "show": "Arrows press on the sheets from the cabin side.",
+      "problem": true
+    },
+    {
+      "id": "guess",
+      "say": "So a hole must make it weaker, right?",
+      "show": "A crack is sketched from the hole, then a question mark."
+    },
+    {
+      "id": "through",
+      "say": "No. Air slips through, so the outer layer takes the push.",
+      "show": "Yellow dots pass the hole. All the arrows move to the outer sheet.",
+      "fixes": "push"
+    },
+    {
+      "id": "breaks",
+      "say": "But what if the outer layer breaks?",
+      "show": "The outer sheet cracks. Everything stops.",
+      "problem": true
+    },
+    {
+      "id": "spare",
+      "say": "Then the middle one takes over. It was the spare.",
+      "show": "The arrows land on the middle sheet. It holds.",
+      "fixes": "breaks"
+    },
+    {
+      "id": "line",
+      "say": "The hole lets the spare window rest.",
+      "show": "All three sheets slide back together. The hole blinks."
+    },
+    {
+      "id": "fog",
+      "say": "It also lets damp air out, so you get a view.",
+      "show": "Mist clears from the glass. City lights below."
+    },
+    {
+      "id": "next",
+      "say": "So why are the corners round?",
+      "show": "The camera follows the window's edge to a round corner and stops."
+    }
+  ],
+  "questions": [
+    {
+      "asked": "ask",
+      "answered": "through",
+      "question": "Why doesn't the hole leak?"
+    },
+    {
+      "asked": "breaks",
+      "answered": "spare",
+      "question": "What if the outer layer breaks?"
+    }
+  ],
+  "turn": {
+    "clue": "where",
+    "guess": "guess",
+    "answer": "through"
+  },
+  "repeat_line": "The hole lets the spare window rest.",
+  "claims": [
+    {
+      "say": "A cabin window has three layers, and the small hole is in the middle one.",
+      "source": "https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows"
+    },
+    {
+      "say": "The hole evens out the pressure, so the outer layer carries the load and the middle one is the backup.",
+      "source": "https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes"
+    }
+  ],
+  "left_out": [
+    "Window designs differ between aircraft. This describes the common three-layer cabin window."
+  ],
+  "viewers": {},
+  "publish": {
+    "description": "Next time you fly, look at the bottom of the window. There's a tiny hole, and it's supposed to be there.",
+    "tags": [
+      "airplane window",
+      "how planes work",
+      "why is there a hole in airplane windows"
+    ],
+    "comment": "What small part should we look at next?",
+    "cover_at": 1,
+    "small_print": ""
+  },
+  "next": {
+    "line": "next",
+    "episode": "Why Are Plane Windows Round?"
+  }
+}

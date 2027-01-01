@@ -1,0 +1,47 @@
+{
+  "how_it_works": "Every rule starts on trial. Each video that tests it adds one result. Three more wins than losses makes it kept. Three more losses than wins makes it dropped. Only your own published videos can decide.",
+  "rules": [
+    {
+      "id": "question-title",
+      "rule": "The title asks why, how or where about something people already know.",
+      "why": "On one small channel we studied, the only plain question title had four to nine times the views of the others. The subject may be the real reason.",
+      "results": []
+    },
+    {
+      "id": "stake-then-question",
+      "rule": "Open on something that matters to the viewer, then ask one question.",
+      "why": "Kallaway's first two story steps.",
+      "results": []
+    },
+    {
+      "id": "wrong-guess",
+      "rule": "Give a fair clue, let viewers guess wrong, then show the answer.",
+      "why": "Kallaway's third step. A surprise only works when people already had a guess.",
+      "results": []
+    },
+    {
+      "id": "build-one-thing",
+      "rule": "Build one thing from nothing, one problem at a time.",
+      "why": "A Short with 10 million views in 8 days was built this way. It is one video, so it proves little.",
+      "results": []
+    },
+    {
+      "id": "name-it-last",
+      "rule": "Show a thing working before you give it its name.",
+      "why": "The same Short names each part only after you've seen what it does.",
+      "results": []
+    },
+    {
+      "id": "end-on-question",
+      "rule": "End on a question the next episode answers.",
+      "why": "Kallaway's fourth step. It gives people a reason to follow.",
+      "results": []
+    },
+    {
+      "id": "same-first-and-last",
+      "rule": "The first picture comes back at the end and now makes sense.",
+      "why": "Our own idea. It may make people watch again.",
+      "results": []
+    }
+  ]
+}

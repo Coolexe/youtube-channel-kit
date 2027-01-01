@@ -1,0 +1,54 @@
+{
+  "title": "",
+  "cover_words": "",
+  "owner_read": false,
+  "voice": "",
+  "look": "",
+  "pair": "",
+  "tests": [],
+  "lines": [
+    {
+      "id": "open",
+      "part": "Cold open",
+      "say": "",
+      "show": ""
+    },
+    {
+      "id": "one",
+      "part": "1. ",
+      "say": "",
+      "show": ""
+    }
+  ],
+  "questions": [
+    {
+      "asked": "",
+      "answered": "",
+      "question": ""
+    }
+  ],
+  "people": [],
+  "surprises": [],
+  "reveal": "",
+  "turn": {
+    "clue": "",
+    "guess": "",
+    "answer": ""
+  },
+  "repeat_line": "",
+  "claims": [
+    {
+      "say": "",
+      "source": ""
+    }
+  ],
+  "left_out": [],
+  "viewers": {},
+  "publish": {
+    "description": "",
+    "tags": [],
+    "comment": "",
+    "cover_at": 1,
+    "small_print": ""
+  }
+}

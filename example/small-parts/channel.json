@@ -1,0 +1,19 @@
+{
+  "name": "Small Parts",
+  "handle": "",
+  "id": null,
+  "makes": "shorts",
+  "language": "en",
+  "seconds": [
+    20,
+    60
+  ],
+  "about": "One tiny part of an ordinary thing, and the big reason it is there.",
+  "viewer": "Curious people who like to know how ordinary things work.",
+  "different": "One part, always yellow, and always shown doing its job before we name it.",
+  "never_say": [
+    "life hack",
+    "mind.?blow"
+  ],
+  "watch": {}
+}
