@@ -45,12 +45,17 @@ def xml(name, fps, size, video, audio):
     sub(seq, "name", name)
     sub(seq, "duration", max(c["end"] for t in video + audio for c in t))
     rate(seq, fps)
+    tc = sub(seq, "timecode")
+    rate(tc, fps)
+    for k, v in (("string", "00:00:00:00"), ("frame", 0), ("displayformat", "NDF")):
+        sub(tc, k, v)
     media, files, n = sub(seq, "media"), {}, [0]
 
     def clip(track, c, kind):
         info, n[0] = probe(c["file"], fps), n[0] + 1
         ci = sub(track, "clipitem", id=f"clipitem-{n[0]}")
         sub(ci, "name", pathlib.Path(c["file"]).name)
+        sub(ci, "enabled", "TRUE")
         sub(ci, "duration", info["frames"])
         rate(ci, fps)
         for k, v in (("start", c["start"]), ("end", c["end"]), ("in", 0), ("out", c["end"] - c["start"])):
@@ -71,7 +76,9 @@ def xml(name, fps, size, video, audio):
                 sub(s, "height", info["v"]["height"])
             if info["a"]:
                 au = sub(m, "audio")
-                sub(sub(au, "samplecharacteristics"), "samplerate", info["a"].get("sample_rate", 48000))
+                s = sub(au, "samplecharacteristics")
+                sub(s, "depth", 16)
+                sub(s, "samplerate", info["a"].get("sample_rate", 48000))
                 sub(au, "channelcount", info["a"].get("channels", 2))
         if kind == "audio":
             s = sub(ci, "sourcetrack")
@@ -86,10 +93,17 @@ def xml(name, fps, size, video, audio):
             rate(s, fps)
             sub(s, "width", size[0])
             sub(s, "height", size[1])
+            for k, v in (("anamorphic", "FALSE"), ("pixelaspectratio", "square"), ("fielddominance", "none")):
+                sub(s, k, v)
+        else:
+            sub(m, "numOutputChannels", 2)
+            sub(sub(sub(m, "format"), "samplecharacteristics"), "samplerate", 48000)
         for t in tracks:
             e = sub(m, "track")
             for c in t:
                 clip(e, c, kind)
+            sub(e, "enabled", "TRUE")
+            sub(e, "locked", "FALSE")
     return b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE xmeml>\n' + ET.tostring(root)
 
 

@@ -66,7 +66,7 @@ def test_daily():
 
 
 def test_comments():
-    info = {"title": "T", "view_count": 9, "duration": 30, "upload_date": "20300105", "comments": [{"id": f"Ug{i}x4AaABAg", "text": "you copied them", "author": "@somebody", "author_url": "x"} for i in range(50)] + [{"id": "own", "text": "thanks", "author_is_uploader": True}]}
+    info = {"title": "T", "view_count": 9, "duration": 30, "upload_date": "20300105", "comments": [{"id": f"Ug{i}x4AaABAg", "text": "@somebody.else-1 you copied them", "author": "@somebody", "author_url": "x"} for i in range(50)] + [{"id": "own", "text": "thanks", "author_is_uploader": True}]}
     v = comments.tidy(info, "C", 1)
     assert "somebody" not in json.dumps(v) and len({c["code"] for c in v["comments"]}) == 50 and v["published"] == "2030-01-05"
     assert [comments.pile(t) for t in ("this is copied", "that's not right", "ai slop", "I don't get it", "please make a video on gold", "where is it?", "love this", "hm")] == [p[0] for p in comments.PILES] + ["Everything else"]

@@ -113,9 +113,20 @@ def ffmpeg(tool="ffmpeg", needed=True):
 
 
 def yt_dlp(needed=True):
-    spots = [shutil.which("yt-dlp"), *map(str, pathlib.Path(sys.executable).parent.glob("yt-dlp*")), *map(str, pathlib.Path.home().glob("Library/Python/*/bin/yt-dlp")), *map(str, pathlib.Path.home().glob(".local/bin/yt-dlp"))]
-    p = next((s for s in spots if s and os.path.exists(s)), None)
-    return p or (sys.exit("This needs yt-dlp. Install it with: pip install -r requirements.txt") if needed else None)
+    """The newest copy on this computer. YouTube changes often, and an old one stops working."""
+    if "yt-dlp" not in _found:
+        home_, here = pathlib.Path.home(), pathlib.Path(sys.executable).parent
+        spots = [shutil.which("yt-dlp"), here / "yt-dlp", here / "yt-dlp.exe", "/opt/homebrew/bin/yt-dlp", "/usr/local/bin/yt-dlp", home_ / ".local/bin/yt-dlp", *home_.glob("Library/Python/*/bin/yt-dlp"), *home_.glob(".local/share/uv/tools/*/bin/yt-dlp")]
+        have = {run(s, "--version").stdout.strip(): str(s) for s in spots if s and os.path.exists(s)}
+        have = {v: s for v, s in have.items() if re.match(r"20\d\d\.\d\d\.\d\d", v)}
+        _found["yt-dlp"], _found["yt-dlp version"] = (have[max(have)], max(have)) if have else (None, "")
+    return _found["yt-dlp"] or (sys.exit("This needs yt-dlp. Install it with: pip install -r requirements.txt") if needed else None)
+
+
+def yt_dlp_days_old():
+    yt_dlp(needed=False)
+    v = _found["yt-dlp version"]
+    return (dt.date.today() - dt.date(*map(int, v.split(".")[:3]))).days if v else None
 
 
 def run(*cmd, **k):

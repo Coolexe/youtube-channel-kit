@@ -10,7 +10,9 @@ It works best with [Claude Code](https://code.claude.com). Claude does the work,
 
 **1. Get the folder.** Click the green **Code** button above, then **Download ZIP**, and unzip it. Or use git.
 
-**2. Install two small tools.** Open a terminal in the folder and paste these one at a time:
+**2. Install what it needs.** First get [Python 3.12 or newer](https://www.python.org/downloads/). The one that comes with a Mac is too old to read comments.
+
+Then open a terminal in the folder and paste these one at a time:
 
 ```bash
 python3 -m venv .venv

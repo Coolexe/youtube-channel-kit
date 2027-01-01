@@ -56,6 +56,9 @@ def setup():
             ("faster-whisper", importlib.util.find_spec("faster_whisper"), "timing the voice and making captions", "pip install -r requirements.txt"),
             ("Node", shutil.which("node"), "drawing with the animate skill (optional)", "nodejs.org"),
             ("the animate skill", any(p.exists() for p in skill), "one way to draw the video (optional)", "github.com/cth9191/animate")]
+    age = common.yt_dlp_days_old()
+    if age and age > 180:
+        rows[2] = ("a newer yt-dlp", False, "reading public comments", "install Python 3.12 or newer, then follow step 2 of the README again")
     for name, ok, why, how in rows:
         print(f"  {'ok     ' if ok else 'missing'}  {name:<22} for {why}" + ("" if ok else f"\n           get it: {how}"))
     print("\nThe daily page, the script check and the next step work with Python alone.")

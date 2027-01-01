@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from .common import clock, home, many, now, read_json, run, save_json, today, when, yt_dlp
+from .common import clock, home, many, now, read_json, run, save_json, today, when, yt_dlp, yt_dlp_days_old
 
 STRONG = (3, 2)            # a lesson is strong when at least 3 of your viewers say it, on at least 2 of your videos
 PILES = [("Looks copied", r"\bcop(y|ies|ied|ying)\b|unoriginal|stolen|give credit"),
@@ -30,7 +30,7 @@ raw_file, lesson_file, kept_file, state_file = (lambda d, n=n: d / "viewers" / n
 # ---- read ------------------------------------------------------------------------------------------------------------
 def tidy(info, name, own):
     """Keep what was said, how many agreed, and which moments people replay. Everything about the person is dropped here."""
-    said = [{"code": hashlib.sha1(c["id"].encode()).hexdigest()[:6], "text": c["text"][:600], "likes": c.get("like_count") or 0} for c in info.get("comments") or [] if not c.get("author_is_uploader")]
+    said = [{"code": hashlib.sha1(c["id"].encode()).hexdigest()[:6], "text": re.sub(r"@[\w.\-]+", "@someone", c["text"])[:600], "likes": c.get("like_count") or 0} for c in info.get("comments") or [] if not c.get("author_is_uploader")]
     return {"channel": name, "own": bool(own), "title": info["title"], "views": info.get("view_count") or 0, "seconds": info.get("duration") or 0, "published": dt.datetime.strptime(info["upload_date"], "%Y%m%d").date().isoformat(),
             "read": today(), "comments": said, "replay": [[round(h["start_time"], 1), round(h["value"], 3)] for h in info.get("heatmap") or []]}
 
@@ -66,7 +66,11 @@ def read(d, watch=4, quiet=False):
             got = run(yt_dlp(), "--skip-download", "--no-warnings", "--write-info-json", "--write-comments", "--extractor-args", "youtube:max_comments=150,100,50,10;comment_sort=top", "-o", f"{tmp}/%(id)s", "https://www.youtube.com/watch?v=" + r["id"], timeout=180)
             info = pathlib.Path(tmp) / f"{r['id']}.info.json"
             if not info.exists():
-                problems.append(f"{r['title'][:40]}: {got.stderr.strip()[-120:] or 'no answer'}")
+                said = next((l for l in reversed(got.stderr.splitlines()) if "ERROR" in l), "no answer")
+                problems.append(f"{r['title'][:40]}: {said[:140]}")
+                if yt_dlp_days_old() > 180:
+                    problems.append("Your yt-dlp is too old for YouTube. Install Python 3.12 or newer, then follow step 2 of the README again.")
+                    break
                 if re.search(r"429|403|not a bot|sign in", got.stderr, re.I):
                     problems.append("YouTube refused, so I stopped reading comments. Try again tomorrow.")
                     break
