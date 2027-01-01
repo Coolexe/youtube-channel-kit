@@ -51,7 +51,7 @@ def setup():
     import importlib.util
     skill = [common.ROOT / ".claude/skills/animate", pathlib.Path.home() / ".claude/skills/animate", *pathlib.Path.home().glob(".claude/plugins/**/skills/animate")]
     rows = [("Python 3.9 or newer", True, "everything", ""),
-            ("ffmpeg and ffprobe", common.ffmpeg(needed=False) and common.ffmpeg("ffprobe", False), "pictures, captions, covers", "Mac: brew install ffmpeg. Windows: winget install ffmpeg"),
+            ("a full ffmpeg", common.ffmpeg(needed=False), "pictures, captions, covers", "Mac: brew install ffmpeg. Windows: winget install ffmpeg"),
             ("yt-dlp", common.yt_dlp(needed=False), "reading public comments", "pip install -r requirements.txt"),
             ("faster-whisper", importlib.util.find_spec("faster_whisper"), "timing the voice and making captions", "pip install -r requirements.txt"),
             ("Node", shutil.which("node"), "drawing with the animate skill (optional)", "nodejs.org"),

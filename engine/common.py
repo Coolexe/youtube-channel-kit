@@ -94,9 +94,22 @@ def rel(p):
 
 
 # ---- other programs --------------------------------------------------------------------------------------------------
+FILTERS = {"scale", "hstack", "setsar", "fps"}        # everything the kit asks ffmpeg for
+_found = {}
+
+
 def ffmpeg(tool="ffmpeg", needed=True):
-    p = shutil.which(tool)
-    return p or (sys.exit(f"This needs {tool}. Run python3 kit.py setup to see how to get it.") if needed else None)
+    """Some ffmpeg copies are cut down and fail halfway. Find one that can do everything, and its ffprobe."""
+    if not _found:
+        pip = "lib/python*/site-packages/static_ffmpeg/bin/*/ffmpeg*"
+        spots = [shutil.which("ffmpeg"), "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", *pathlib.Path(sys.prefix).glob(pip), *pathlib.Path.home().glob("Library/Python/*/" + pip)]
+        for p in [pathlib.Path(s) for s in spots if s and os.path.exists(s)]:
+            probe = p.with_name(p.name.replace("ffmpeg", "ffprobe"))
+            has = {w[1] for w in map(str.split, run(p, "-hide_banner", "-filters").stdout.splitlines()) if len(w) > 2}
+            if FILTERS <= has and (probe.exists() or shutil.which("ffprobe")):
+                _found.update(ffmpeg=str(p), ffprobe=str(probe) if probe.exists() else shutil.which("ffprobe"))
+                break
+    return _found.get(tool) or (sys.exit("This needs a full copy of ffmpeg. Run python3 kit.py setup to see how to get it.") if needed else None)
 
 
 def yt_dlp(needed=True):
